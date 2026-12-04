@@ -1,0 +1,51 @@
+name: Gerar APK
+
+on:
+
+workflow_dispatch:
+
+push:
+
+jobs:
+
+apk:
+
+runs-on: ubuntu-latest
+
+steps:
+
+uses: actions/checkout@v4
+
+run: unzip -q-o Orfandade-android.
+
+zip
+
+uses: actions/setup-java@v4
+
+with:
+
+distribution: temurin
+
+java-version: '17'
+
+uses: gradle/actions/setup-gradle@
+
+v4
+
+39
+
+with:
+
+gradle-version: '8.7'
+
+run: gradle -p android assemble Deb
+
+ug--no-daemon
+
+uses: actions/upload-artifact@v4with:
+
+name: Orfandade-APK
+
+path: android/app/build/outputs/a
+
+pk/debug/app-debug.apkn
